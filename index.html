@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Meine Webseite</title>
+<style>
+  :root { --bg:#f6f3ee; --text:#1f2430; --card:#fff; --akzent:#c2492b; }
+  @media (prefers-color-scheme: dark) {
+    :root { --bg:#15171d; --text:#eceae5; --card:#20232c; --akzent:#ff8a66; }
+  }
+  * { box-sizing:border-box; margin:0; padding:0; }
+  body { font-family:system-ui, sans-serif; background:var(--bg); color:var(--text); line-height:1.6; }
+  main { max-width:760px; margin:0 auto; padding:64px 24px; }
+  h1 { font-size:clamp(2.4rem, 9vw, 4.5rem); line-height:1.05; letter-spacing:-.03em; }
+  h1 span { color:var(--akzent); }
+  .intro { margin:20px 0 48px; font-size:1.2rem; }
+  .karten { display:grid; gap:16px; grid-template-columns:repeat(auto-fit, minmax(200px, 1fr)); }
+  article { background:var(--card); border-radius:14px; padding:24px; }
+  h2 { font-size:1.15rem; margin-bottom:8px; color:var(--akzent); }
+  button { margin-top:40px; font:inherit; font-weight:600; padding:12px 22px; border:0; border-radius:999px; background:var(--akzent); color:var(--bg); cursor:pointer; }
+  #spruch { margin-top:16px; min-height:1.6em; }
+  footer { margin-top:64px; opacity:.6; font-size:.9rem; }
+</style>
+</head>
+<body>
+<main>
+  <h1>Hallo und <span>willkommen!</span></h1>
+  <p class="intro">Das ist meine neue Webseite. Hier entsteht nach und nach etwas Eigenes.</p>
+
+  <section class="karten">
+    <article><h2>Über mich</h2><p>Hier kommt ein kurzer Text darüber, wer ich bin.</p></article>
+    <article><h2>Projekte</h2><p>Hier zeige ich, woran ich gerade arbeite.</p></article>
+    <article><h2>Kontakt</h2><p>Hier steht bald, wie man mich erreicht.</p></article>
+  </section>
+
+  <button type="button" id="knopf">Überrasch mich</button>
+  <p id="spruch" aria-live="polite"></p>
+
+  <footer>&copy; 2026 Meine Webseite</footer>
+</main>
+<script>
+  const sprueche = [
+    "Schön, dass du da bist.",
+    "Jede große Seite fängt klein an.",
+    "Zeit für eine Tasse Tee.",
+    "Heute ist ein guter Tag, um etwas Neues zu bauen."
+  ];
+  let i = 0;
+  document.getElementById("knopf").addEventListener("click", () => {
+    document.getElementById("spruch").textContent = sprueche[i++ % sprueche.length];
+  });
+</script>
+</body>
+</html>
